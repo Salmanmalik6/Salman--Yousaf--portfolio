@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Salman Yousaf — Electrical Engineering student at the Institute of Space Technology, Islamabad.">
+  <meta name="theme-color" content="#07111f">
+  <title>Salman Yousaf | Electrical Engineering Student</title>
+  <style>
+    :root {
+      --bg: #07111f;
+      --panel: #0d1b2d;
+      --panel-2: #10233a;
+      --text: #edf4ff;
+      --muted: #a9b8cc;
+      --blue: #55a7ff;
+      --cyan: #5ce1e6;
+      --line: rgba(180, 207, 239, .14);
+      --max: 1120px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+    body {
+      background:
+        radial-gradient(circle at 85% 8%, rgba(37, 112, 190, .16), transparent 28rem),
+        radial-gradient(circle at 5% 45%, rgba(26, 171, 190, .08), transparent 25rem),
+        var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(7, 17, 31, .88); backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.18rem; }
+    .brand span { color: var(--cyan); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--muted); font-size: .9rem; transition: color .2s; }
+    .nav-links a:hover { color: var(--cyan); }
+    .menu-button { display: none; border: 1px solid var(--line); color: var(--text); background: var(--panel); border-radius: 9px; padding: 8px 12px; font: inherit; }
+    .hero { padding: 104px 0 92px; display: grid; grid-template-columns: 1.4fr .8fr; align-items: center; gap: 60px; }
+    .eyebrow { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    h1 { font-size: clamp(2.8rem, 6vw, 5.3rem); line-height: 1.04; letter-spacing: -.065em; margin: 18px 0 20px; }
+    h1 span { color: var(--blue); }
+    .hero-copy { color: var(--muted); max-width: 650px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 10px; font-weight: 750; font-size: .92rem; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { color: #04101e; background: linear-gradient(110deg, var(--cyan), var(--blue)); }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.025); color: var(--text); }
+    .hero-card { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(16,35,58,.95), rgba(9,23,39,.85)); border-radius: 24px; padding: 30px; box-shadow: 0 25px 70px rgba(0,0,0,.22); }
+    .profile-photo {
+      width: 148px; height: 148px; object-fit: cover; object-position: center 24%;
+      border-radius: 24px; display: block; margin-bottom: 25px;
+      border: 2px solid rgba(92,225,230,.55);
+      box-shadow: 0 12px 34px rgba(0,0,0,.28);
+    }
+    .monogram { width: 112px; height: 112px; border-radius: 28px; display: grid; place-items: center; margin-bottom: 25px; background: linear-gradient(135deg, #5ce1e6, #3989ee); color: #061323; font-size: 2.35rem; font-weight: 900; letter-spacing: -.08em; }
+    .hero-card h2 { font-size: 1.2rem; margin-bottom: 5px; }
+    .hero-card p { color: var(--muted); font-size: .92rem; }
+    .quick-facts { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 24px; }
+    .fact { padding: 13px; border-radius: 12px; background: rgba(255,255,255,.035); border: 1px solid var(--line); }
+    .fact strong { display: block; font-size: .9rem; }
+    .fact small { color: var(--muted); font-size: .75rem; }
+    section { padding: 76px 0; border-top: 1px solid var(--line); }
+    .section-heading { margin-bottom: 32px; }
+    .section-heading h2 { font-size: clamp(1.9rem, 4vw, 2.65rem); letter-spacing: -.045em; margin-top: 7px; }
+    .section-heading p { color: var(--muted); margin-top: 8px; max-width: 680px; }
+    .about-grid, .education-grid, .skills-grid, .project-grid, .workshop-grid { display: grid; gap: 18px; }
+    .about-grid { grid-template-columns: 1.25fr .75fr; }
+    .education-grid { grid-template-columns: repeat(3, 1fr); }
+    .skills-grid { grid-template-columns: repeat(3, 1fr); }
+    .project-grid { grid-template-columns: repeat(2, 1fr); }
+    .workshop-grid { grid-template-columns: repeat(3, 1fr); }
+    .card { background: linear-gradient(145deg, rgba(16,35,58,.88), rgba(11,26,44,.9)); border: 1px solid var(--line); border-radius: 17px; padding: 24px; }
+    .card h3 { font-size: 1.08rem; margin-bottom: 9px; }
+    .card p { color: var(--muted); font-size: .93rem; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+    .tag { border: 1px solid rgba(85,167,255,.22); background: rgba(85,167,255,.08); color: #b9dcff; border-radius: 999px; padding: 5px 10px; font-size: .75rem; }
+    .school { color: var(--cyan); font-size: .78rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 9px; }
+    .year { color: #8297b2; font-size: .8rem; margin-top: 10px; }
+    .project-card { display: flex; flex-direction: column; min-height: 240px; }
+    .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 13px; }
+    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 12px; background: rgba(92,225,230,.1); color: var(--cyan); font-size: 1.25rem; }
+    .status { color: #a9d7ff; border: 1px solid rgba(85,167,255,.25); border-radius: 999px; padding: 4px 9px; font-size: .7rem; white-space: nowrap; }
+    .project-card .tag-row { margin-top: auto; padding-top: 18px; }
+    .text-link { color: var(--cyan); font-size: .88rem; font-weight: 700; display: inline-block; margin-top: 14px; }
+    .contact-panel { display: grid; grid-template-columns: 1fr 1fr; gap: 25px; align-items: center; background: linear-gradient(120deg, rgba(20,65,100,.52), rgba(11,30,50,.9)); border: 1px solid var(--line); border-radius: 22px; padding: 34px; }
+    .contact-list { display: grid; gap: 12px; }
+    .contact-item { color: var(--muted); overflow-wrap: anywhere; }
+    .contact-item strong { color: var(--text); display: block; font-size: .8rem; margin-bottom: 2px; }
+    footer { border-top: 1px solid var(--line); padding: 25px 0; color: #8497b0; font-size: .82rem; text-align: center; }
+    @media (max-width: 850px) {
+      .hero { grid-template-columns: 1fr; gap: 35px; padding-top: 75px; }
+      .hero-card { max-width: 500px; }
+      .education-grid, .skills-grid, .workshop-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 650px) {
+      .container { width: min(100% - 30px, var(--max)); }
+      .menu-button { display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 73px; left: 0; right: 0; padding: 20px; background: #091727; border-bottom: 1px solid var(--line); flex-direction: column; align-items: flex-start; }
+      .nav-links.open { display: flex; }
+      .hero { padding: 65px 0 60px; }
+      section { padding: 58px 0; }
+      .about-grid, .education-grid, .skills-grid, .project-grid, .workshop-grid, .contact-panel { grid-template-columns: 1fr; }
+      .contact-panel { padding: 25px; }
+      .quick-facts { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">SY<span>.</span></a>
+      <button class="menu-button" id="menuButton" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about">About</a></li><li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#workshops">Workshops</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <div class="container hero" id="home">
+      <div>
+        <p class="eyebrow">Electrical Engineering · IST Islamabad</p>
+        <h1>Salman <span>Yousaf.</span></h1>
+        <p class="hero-copy">Electrical Engineering undergraduate interested in circuits, embedded systems, robotics and practical engineering. I enjoy connecting classroom concepts with hands-on projects and learning by building.</p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="button secondary" href="mailto:salmanyousafawan526@gmail.com">Contact me</a>
+        </div>
+      </div>
+      <aside class="hero-card">
+        <img class="profile-photo" src="salman-yousaf.jpg" alt="Portrait of Salman Yousaf">
+        <h2>Student · Builder · Learner</h2>
+        <p>Institute of Space Technology, Islamabad</p>
+        <div class="quick-facts">
+          <div class="fact"><strong>Electrical</strong><small>Engineering</small></div>
+          <div class="fact"><strong>Multan</strong><small>From</small></div>
+          <div class="fact"><strong>Embedded</strong><small>Systems interest</small></div>
+          <div class="fact"><strong>Web</strong><small>Development</small></div>
+        </div>
+      </aside>
+    </div>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">A little about me</p><h2>About Me</h2><p>Curiosity, practical learning and continuous improvement shape the way I approach engineering.</p></div>
+        <div class="about-grid">
+          <article class="card">
+            <h3>My introduction</h3>
+            <p>I am Salman Yousaf, a BS Electrical Engineering student at the Institute of Space Technology (IST), Islamabad. My interests include electrical circuits, embedded systems and robotics. I am especially interested in understanding how theoretical concepts are applied in real engineering work. Through academic projects, workshops and independent learning, I aim to strengthen my technical skills and gain practical experience.</p>
+          </article>
+          <article class="card">
+            <h3>What I enjoy learning</h3>
+            <p>Designing and understanding circuits, experimenting with Arduino and ESP platforms, exploring robotics, and creating useful websites. I value teamwork, problem-solving and learning through experimentation.</p>
+            <div class="tag-row"><span class="tag">Problem-solving</span><span class="tag">Teamwork</span><span class="tag">Hands-on learning</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Academic journey</p><h2>Educational Background</h2><p>My academic path so far, from school education to undergraduate engineering studies.</p></div>
+        <div class="education-grid">
+          <article class="card"><p class="school">School education</p><h3>Matriculation</h3><p>Cadet College Spinkai (SWTD)</p></article>
+          <article class="card"><p class="school">College education</p><h3>Intermediate</h3><p>Cadet College Spinkai (SWTD)</p></article>
+          <article class="card"><p class="school">Undergraduate</p><h3>BS Electrical Engineering</h3><p>Institute of Space Technology (IST), Islamabad</p><p class="year">Currently studying</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">What I am developing</p><h2>Skills & Interests</h2><p>A mix of engineering foundations, emerging technical interests and communication skills.</p></div>
+        <div class="skills-grid">
+          <article class="card"><h3>Electrical Engineering</h3><p>Basic circuit concepts, electrical components, practical experimentation and engineering problem-solving.</p><div class="tag-row"><span class="tag">Circuit fundamentals</span><span class="tag">Electronics</span></div></article>
+          <article class="card"><h3>Embedded Systems & Robotics</h3><p>Exploring microcontrollers and hardware projects through Arduino, ESP platforms and RC car activities.</p><div class="tag-row"><span class="tag">Arduino</span><span class="tag">ESP</span><span class="tag">Robotics</span></div></article>
+          <article class="card"><h3>Web & Digital Skills</h3><p>Building simple, responsive websites and learning how to publish projects online.</p><div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Learning by doing</p><h2>Projects & Practical Work</h2><p>Selected academic and personal work. Items marked as in progress are learning projects, not claims of completed products.</p></div>
+        <div class="project-grid">
+          <article class="card project-card"><div class="project-top"><div class="project-icon">⌁</div><span class="status">Learning project</span></div><h3>Arduino & ESP Experiments</h3><p>Hands-on exploration of microcontroller platforms, basic electronics and embedded-system concepts through practical exercises.</p><div class="tag-row"><span class="tag">Arduino</span><span class="tag">ESP</span><span class="tag">Embedded systems</span></div></article>
+          <article class="card project-card"><div class="project-top"><div class="project-icon">⌁</div><span class="status">Workshop / project</span></div><h3>IEEE RC Car</h3><p>Participated in RC car-related learning and practical activities through IEEE, exploring the fundamentals behind a small robotics build.</p><div class="tag-row"><span class="tag">IEEE</span><span class="tag">RC car</span><span class="tag">Robotics</span></div></article>
+          <article class="card project-card"><div class="project-top"><div class="project-icon">⌁</div><span class="status">In progress</span></div><h3>Line Follower Robot (LFR)</h3><p>A robotics project focused on building a mobile robot that follows a marked path using sensors and control logic. Project details can be updated as the build progresses.</p><div class="tag-row"><span class="tag">Robotics</span><span class="tag">Sensors</span><span class="tag">Arduino</span></div></article>
+          <article class="card project-card"><div class="project-top"><div class="project-icon">▤</div><span class="status">Personal project</span></div><h3>Personal Portfolio Website</h3><p>This portfolio website presents my academic background, interests, practical work and ways to connect with me.</p><div class="tag-row"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">GitHub Pages</span></div></article>
+          <article class="card project-card"><div class="project-top"><div class="project-icon">↗</div><span class="status">Website project</span></div><h3>AWAN AUTOS Business Website</h3><p>A business website project created to present an automotive business online and practise website design and development.</p><div class="tag-row"><span class="tag">Web design</span><span class="tag">HTML / CSS</span></div><a class="text-link" href="https://awanautos.pages.dev/" target="_blank" rel="noopener noreferrer">Visit Awan Autos ↗</a></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="workshops">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Learning beyond lectures</p><h2>Workshops & Activities</h2><p>Technical and professional learning experiences shared so far.</p></div>
+        <div class="workshop-grid">
+          <article class="card"><h3>IEEE Arduino & ESP Workshop</h3><p>Exposure to microcontroller platforms and embedded-system learning.</p></article>
+          <article class="card"><h3>IEEE RC Car Workshop</h3><p>Practical introduction to RC car concepts and robotics-related activities.</p></article>
+          <article class="card"><h3>Dev Core Workshop</h3><p>Learning about LinkedIn and GitHub for professional presence and developer profiles.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Let's connect</p><h2>Contact</h2><p>Feel free to connect for academic collaboration, engineering projects or professional networking.</p></div>
+        <div class="contact-panel">
+          <div><h3 style="font-size:1.5rem; margin-bottom:10px;">Have a project or idea?</h3><p style="color:var(--muted);">I am open to learning, collaborating and connecting with people interested in engineering, embedded systems and technology.</p><a class="button primary" style="margin-top:22px;" href="mailto:salmanyousafawan526@gmail.com">Send an email</a></div>
+          <div class="contact-list">
+            <div class="contact-item"><strong>Email</strong><a href="mailto:salmanyousafawan526@gmail.com">salmanyousafawan526@gmail.com</a></div>
+            <div class="contact-item"><strong>LinkedIn</strong><a href="https://www.linkedin.com/in/salman-y-ba45aa432/" target="_blank" rel="noopener noreferrer">linkedin.com/in/salman-y-ba45aa432</a></div>
+            <div class="contact-item"><strong>GitHub</strong><a href="https://github.com/salmanmalik6" target="_blank" rel="noopener noreferrer">github.com/salmanmalik6</a></div>
+            <div class="contact-item"><strong>Location</strong>Multan, Pakistan</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="container">© <span id="year">2026</span> Salman Yousaf · Designed and built with HTML & CSS.</div></footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+    });
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuButton.setAttribute('aria-expanded', 'false');
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
