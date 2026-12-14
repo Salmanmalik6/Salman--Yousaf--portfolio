@@ -21,9 +21,3 @@ A responsive, single-page personal portfolio built with HTML, CSS and a small Ja
 
 If you prefer a repository with another name, enable Pages in Settings → Pages and use the published URL shown by GitHub. For a project repository, the usual URL format is `https://salmanmalik6.github.io/REPOSITORY-NAME/`.
 
-## Before submitting
-- Open the published URL on a phone and a computer.
-- Test the email, LinkedIn, GitHub and Awan Autos links.
-- Check that your name, education, workshops and project descriptions are accurate.
-- Add a real profile photograph if you want one; the current design uses an initials tile and does not invent a portrait.
-- Only describe projects as completed if you have actually completed them. Update the status labels as your work progresses.
